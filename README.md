@@ -1,6 +1,6 @@
 # FlareUI Formwise
 
-[Formwise](https://www.curseforge.com/projects/1741632)'s druid form bars built into [FlareUI](https://www.curseforge.com/projects/1718307) ([Wago](https://addons.wago.io/addons/O67bb0N3))'s player frame, so the standalone Formwise addon isn't needed.
+[Formwise](https://www.curseforge.com/projects/1741632)'s druid form bars built into [FlareUI](https://github.com/malkkav/FlareUI)'s player frame, so the standalone Formwise addon isn't needed.
 
 A companion addon: it depends on FlareUI but edits none of its files, so FlareUI updates don't overwrite it. If an update changes something it relies on, it turns itself off and prints one chat line instead of erroring.
 
@@ -32,4 +32,4 @@ Safe in combat: secret values only go to `SetValue`/`SetMinMaxValues`/`string.fo
 
 ## License
 
-MIT. Formwise's logic is by kragtenb under MIT, see `LICENSE-Formwise.txt`. FlareUI is by Malkkav under MIT.
+MIT. Formwise's logic is by kragtenb under MIT, see `LICENSE-Formwise.txt`. [FlareUI](https://github.com/malkkav/FlareUI) is by Malkkav under MIT.
