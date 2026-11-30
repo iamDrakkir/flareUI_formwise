@@ -1,0 +1,2 @@
+# copied verbatim from Formwise: keep byte-identical so sync.sh diffs stay clean
+Formwise/*.lua -text

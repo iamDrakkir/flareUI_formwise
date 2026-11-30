@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: FlareUI |cffff8800Formwise|r
+## Notes: Formwise's druid form bars inside FlareUI's player frame: the Energy and Rage you would have in each form (Furor included), mana in forms, shift cost mark and shift icons. Replaces the standalone Formwise addon.
+## Author: iamDrakkir (Formwise logic by kragtenb, MIT)
+## Version: 1.0.0
+## Dependencies: FlareUI
+## SavedVariablesPerCharacter: FlareUI_FormwiseCharDB
+## IconTexture: Interface\Icons\Ability_Druid_CatForm
+
+# Formwise's prediction logic, copied verbatim (refresh with sync.sh)
+Formwise\Model.lua
+Formwise\Player.lua
+
+Compat.lua
+Tracker.lua
+Module.lua
+Settings.lua
