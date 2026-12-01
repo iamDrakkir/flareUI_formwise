@@ -1,2 +1,6 @@
 # copied verbatim from Formwise: keep byte-identical so sync.sh diffs stay clean
 Formwise/*.lua -text
+# not part of the addon zip
+.github export-ignore
+.gitattributes export-ignore
+sync.sh export-ignore

@@ -33,3 +33,13 @@ Safe in combat: secret values only go to `SetValue`/`SetMinMaxValues`/`string.fo
 ## License
 
 MIT. Formwise's logic is by kragtenb under MIT, see `LICENSE-Formwise.txt`. [FlareUI](https://github.com/malkkav/FlareUI) is by Malkkav under MIT.
+
+## Releasing
+
+Bump `## Version:` in the `.toc` (the build stamps the tag's version in anyway), commit, then tag and push:
+
+```
+git tag v1.0.1 && git push origin main v1.0.1
+```
+
+The Release workflow builds `FlareUI_Formwise-v1.0.1-forever.zip` and attaches it to a GitHub release, which WowUp installs from.

@@ -1,0 +1,33 @@
+# Push a tag like v1.0.1: builds FlareUI_Formwise-v1.0.1-forever.zip (the addon folder, version
+# stamped into the .toc) and attaches it to a GitHub release. WowUp needs the "-forever" zip.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zip
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir -p build
+          # files marked export-ignore in .gitattributes stay out
+          git archive --format=tar --prefix=FlareUI_Formwise/ HEAD | tar -x -C build
+          sed -i "s/^## Version: .*/## Version: ${version}/" build/FlareUI_Formwise/FlareUI_Formwise.toc
+          (cd build && zip -qr "../FlareUI_Formwise-${GITHUB_REF_NAME}-forever.zip" FlareUI_Formwise)
+          unzip -l "FlareUI_Formwise-${GITHUB_REF_NAME}-forever.zip"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "FlareUI_Formwise-${GITHUB_REF_NAME}-forever.zip" \
+            --title "$GITHUB_REF_NAME" --generate-notes
